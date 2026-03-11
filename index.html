@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>♞ Self-Replicating Chess</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <!-- Self-reference: this file knows it's part of a quine system -->
+    <meta name="beagle-path" content="/index.html">
+    <meta name="quine-version" content="1.0.0">
+</head>
+<body>
+    <div class="container">
+        <h1>♞ Self-Replicating Chess</h1>
+        <p class="subtitle">A quine: this game contains itself and can reproduce</p>
+        
+        <div class="game-controls">
+            <button onclick="chess.newGame()">New Game</button>
+            <button onclick="chess.replicate()">✨ Replicate This Game</button>
+            <button onclick="chess.exportSnapshot()">📸 Export as Quine</button>
+            <button onclick="chess.syncWithPeer()">🔄 Push/Pull</button>
+        </div>
+
+        <div class="board-container">
+            <div id="chessboard"></div>
+        </div>
+
+        <div class="game-info">
+            <div>Game ID: <span id="gameId">loading...</span></div>
+            <div>Version: <span id="gameVersion">1</span></div>
+            <div>Status: <span id="gameStatus">active</span></div>
+        </div>
+
+        <div class="moves-history" id="moveHistory"></div>
+
+        <div class="quine-info">
+            <details>
+                <summary>🔮 Quine Details (self-reference)</summary>
+                <pre id="quineManifest"></pre>
+            </details>
+        </div>
+    </div>
+
+    <script src="chess.js"></script>
+    <script>
+        // Bootstrap: load current game from Beagle URL params
+        const urlParams = new URLSearchParams(window.location.search);
+        const gameId = urlParams.get('game') || 'template';
+        document.getElementById('gameId').textContent = gameId;
+        
+        // Display manifest to prove self-reference
+        fetch('manifest.json')
+            .then(r => r.json())
+            .then(m => document.getElementById('quineManifest').textContent = JSON.stringify(m, null, 2));
+    </script>
+</body>
+</html>
